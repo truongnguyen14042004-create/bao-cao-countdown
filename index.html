@@ -1,0 +1,234 @@
+# bao-cao-countdown
+Trang đếm ngược deadline báo cáo thực tập
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>
+    Đếm Ngược Báo Cáo Thực Tập
+  </title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+
+      height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+
+      background:
+        linear-gradient(
+          135deg,
+          #0f172a,
+          #1e293b,
+          #334155
+        );
+
+      color:white;
+
+      font-family:Arial, sans-serif;
+
+      text-align:center;
+
+      overflow:hidden;
+    }
+
+    h1{
+
+      font-size:42px;
+
+      margin-bottom:35px;
+
+      text-shadow:
+        0 0 10px rgba(255,255,255,0.2);
+    }
+
+    #countdown{
+
+      font-size:65px;
+
+      font-weight:bold;
+
+      line-height:1.6;
+
+      background:
+        rgba(255,255,255,0.08);
+
+      padding:
+        30px 45px;
+
+      border-radius:25px;
+
+      backdrop-filter:blur(10px);
+
+      box-shadow:
+        0 0 25px rgba(0,0,0,0.3);
+    }
+
+    .deadline{
+
+      margin-top:30px;
+
+      font-size:20px;
+
+      opacity:0.85;
+    }
+
+    .quote{
+
+      margin-top:25px;
+
+      font-size:18px;
+
+      opacity:0.7;
+
+      font-style:italic;
+    }
+
+    .warning{
+
+      color:#ff6b6b;
+
+      animation:blink 1s infinite;
+    }
+
+    @keyframes blink{
+
+      0%{
+        opacity:1;
+      }
+
+      50%{
+        opacity:0.4;
+      }
+
+      100%{
+        opacity:1;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <h1>
+    📚 Đếm Ngược Nộp Báo Cáo Thực Tập
+  </h1>
+
+  <div id="countdown">
+    Đang tải...
+  </div>
+
+  <div class="deadline">
+    Deadline:
+    15:59:59 ngày 08/06/2026
+  </div>
+
+  <div class="quote">
+    “Mỗi giây trôi qua là gần deadline hơn.”
+  </div>
+
+  <script>
+
+    const deadline =
+      new Date(
+        "2026-06-08T15:59:59"
+      ).getTime();
+
+    const countdown =
+      setInterval(function(){
+
+        const now =
+          new Date().getTime();
+
+        const distance =
+          deadline - now;
+
+        const days =
+          Math.floor(
+            distance /
+            (1000 * 60 * 60 * 24)
+          );
+
+        const hours =
+          Math.floor(
+            (
+              distance %
+              (1000 * 60 * 60 * 24)
+            ) /
+            (1000 * 60 * 60)
+          );
+
+        const minutes =
+          Math.floor(
+            (
+              distance %
+              (1000 * 60 * 60)
+            ) /
+            (1000 * 60)
+          );
+
+        const seconds =
+          Math.floor(
+            (
+              distance %
+              (1000 * 60)
+            ) /
+            1000
+          );
+
+        document
+          .getElementById("countdown")
+          .innerHTML =
+
+            days +
+            " ngày<br>" +
+
+            hours +
+            " giờ " +
+
+            minutes +
+            " phút " +
+
+            seconds +
+            " giây";
+
+        if(distance < 0){
+
+          clearInterval(countdown);
+
+          document
+            .getElementById("countdown")
+            .innerHTML =
+
+            "<span class='warning'>" +
+            "🚨 ĐÃ TỚI HẠN NỘP 🚨" +
+            "</span>";
+
+        }
+
+      },1000);
+
+  </script>
+
+</body>
+
+</html>
